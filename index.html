@@ -822,7 +822,7 @@ if(q.has('phone')||(matchMedia('(pointer: coarse)').matches&&Math.min(screen.wid
  document.querySelector('.ctl').addEventListener('click',e=>{if(e.target.tagName==='BUTTON'){document.body.classList.remove('showctl');cb.setAttribute('aria-expanded',false)}});
  jump.addEventListener('change',()=>{document.body.classList.remove('showctl');cb.setAttribute('aria-expanded',false)});}
 addEventListener('error',e=>(window.__errs=window.__errs||[]).push(String(e.message)));
-S.opt=q.get('o')==='5'?5:4;S.ori=q.get('r')?(q.get('r')==='l'?'L':'P'):(innerWidth>innerHeight*1.15?'L':'P');
+S.opt=q.get('o')==='5'?5:4;S.ori=q.get('r')==='l'?'L':'P';
 syncButtons();start(q.get('s')||'loader');
 }
 </script>
