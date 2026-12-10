@@ -1,0 +1,25 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="135.2" height="105.6" viewBox="0 0 135.2 105.6" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Scan for surface &#194;&#183; hands holding phone (animates left &#226;&#134;&#148; right)" filter="url(#filter0_d_0_21)">
+<path id="Vector" d="M29.6 16H105.6C110.018 16 113.6 19.5817 113.6 24V64C113.6 68.4183 110.018 72 105.6 72H29.6C25.1817 72 21.6 68.4183 21.6 64V24C21.6 19.5817 25.1817 16 29.6 16Z" stroke-width="3.2" stroke="white"/>
+<path id="Vector_2" d="M105.6 32V56" stroke-width="3.2" stroke-linecap="round" stroke="white"/>
+<path id="Vector_3" d="M9.6 94C9.6 80 11.6 68 19.6 60L21.6 58.4" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+<path id="Vector_4" d="M37.6 94C37.6 86 39.6 82 45.6 78" stroke-width="3.2" stroke-linecap="round" stroke="white"/>
+<path id="Vector_5" d="M125.6 94C125.6 80 123.6 68 115.6 60L113.6 58.4" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+<path id="Vector_6" d="M97.6 94C97.6 86 95.6 82 89.6 78" stroke-width="3.2" stroke-linecap="round" stroke="white"/>
+<path id="Vector_7" d="M15.6 66C19.6 58 27.6 54 35.6 56C41.6 58 43.6 64 39.6 68L31.6 74" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+<path id="Vector_8" d="M119.6 66C115.6 58 107.6 54 99.6 56C93.6 58 91.6 64 95.6 68L103.6 74" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+<path id="Vector_9" d="M19.6 76C23.6 80 29.6 80 33.6 76" stroke-width="3.2" stroke-linecap="round" stroke="white"/>
+<path id="Vector_10" d="M115.6 76C111.6 80 105.6 80 101.6 76" stroke-width="3.2" stroke-linecap="round" stroke="white"/>
+</g>
+<defs>
+<filter id="filter0_d_0_21" x="-4.4" y="-6" width="144" height="112" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="2"/>
+<feGaussianBlur stdDeviation="4"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0.05 0 0 0 0 0.12 0 0 0 0.35 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_21"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_21" result="shape"/>
+</filter>
+</defs>
+</svg>
