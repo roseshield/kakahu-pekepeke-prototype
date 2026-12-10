@@ -667,7 +667,7 @@ function buildAR(){
   const scenes={};
   /* safety */
   const sf=D('div',ar,'layer');scenes.sf=sf;
-  if(P){const c=D('div',sf,'card',px(16,142,358)+'padding:32px 24px 24px;display:flex;flex-direction:column;gap:24px');
+  if(P){const c=D('div',sf,'card',px(16,0,358)+'bottom:0;height:fit-content;margin:auto 0;padding:32px 24px 24px;display:flex;flex-direction:column;gap:24px');
     D('img',c,'bob','width:218.44px;height:280px;align-self:center;display:block').src='a/girlL.svg';
     D('div',c,'','display:flex;flex-direction:column;gap:8px','<h3>AR Safety</h3><p>'+SAFE+'</p>');
     sf.btn=D('button',c,'u cta','position:relative;width:100%;margin-top:20px','Continue'+dbl);sf.card=c}
