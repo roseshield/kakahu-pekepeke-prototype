@@ -115,6 +115,13 @@ button.u:focus-visible{outline:3px solid #5ce8ff;outline-offset:2px}
 .sh{animation:sh 2.6s ease-in-out infinite}
 @keyframes sh{0%,100%{transform:translateX(-22px)}50%{transform:translateX(22px)}}
 .rot{animation:rot 3s ease-in-out infinite;transform-origin:50% 50%}
+.rotsv .rph{transform-box:view-box;transform-origin:80px 114px;animation:rph 3.2s ease-in-out infinite}
+@keyframes rph{0%,12%{transform:translateY(-56px) rotate(-90deg);opacity:0}20%{opacity:1}50%,86%{transform:none;opacity:1}100%{transform:none;opacity:0}}
+.rotsv .rar path{stroke-dasharray:1;animation:rar 3.2s ease-in-out infinite}
+.rotsv .rar path+path{animation-name:rar2}
+@keyframes rar{0%,12%{stroke-dashoffset:1}40%,86%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes rar2{0%,38%{stroke-dashoffset:1}48%,86%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+@media (prefers-reduced-motion:reduce){.rotsv .rph,.rotsv .rar path{animation:none}}
 @keyframes rot{0%,15%{transform:rotate(0)}45%,70%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
 .bob{animation:bob 3.4s ease-in-out infinite}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
@@ -333,6 +340,14 @@ function V2(Dt,root,uid){
   return{core,draw,CL,LEN:CS[CS.length-1],plants,reveal}
 }
 
+/* rotate-to-landscape icon from Figma (ROTATE SCREEN 7886:675): the dashed portrait phone stays put, the solid phone turns into landscape and the arrow draws */
+const ROTSVG=`<svg class="rotsv" role="img" aria-label="Turn your phone sideways" width="160" height="160" viewBox="0 0 160 160" fill="none" style="display:block">
+<path d="M60.4528 12.6474C61.5553 12.229 62.7509 12 64 12H67.6923M54.6474 18.4528C54.229 19.5553 54 20.7509 54 22V24.7692M54 31.2308V36.7692M54 43.2308V48.7692M54 55.2308V60.7692M54 67.2308V72.7692M54 79.2308V84.7692M54 91.2308V94C54 95.2491 54.229 96.4447 54.6474 97.5472M60.4528 103.353C61.5553 103.771 62.7509 104 64 104H67.6923M76.3077 104H83.6923M92.3077 104H96C97.2491 104 98.4447 103.771 99.5472 103.353M105.353 97.5472C105.771 96.4447 106 95.2491 106 94V91.2308M106 84.7692V79.2308M106 72.7692V67.2308M106 60.7692V55.2308M106 48.7692V43.2308M106 36.7692V31.2308M106 24.7692V22C106 20.7509 105.771 19.5553 105.353 18.4528M99.5472 12.6474C98.4447 12.229 97.2491 12 96 12H92.3077M83.6923 12H76.3077" stroke-width="3.5" stroke="white" stroke-opacity="0.5"/>
+<circle cx="80" cy="94" r="2.5" fill="white" fill-opacity="0.5"/>
+<g class="rph"><path d="M30 80H130C136.627 80 142 85.3726 142 92V136C142 142.627 136.627 148 130 148H30C23.3726 148 18 142.627 18 136V92C18 85.3726 23.3726 80 30 80Z" stroke-width="4.5" stroke="white"/>
+<circle cx="130" cy="114" r="3.5" fill="white"/></g>
+<g class="rar"><path pathLength="1" d="M114 22C132 28 144 44 146 62" stroke-width="4.5" stroke-linecap="round" stroke="white"/>
+<path pathLength="1" d="M137 56L146 66L153 55" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/></g></svg>`;
 /* ================= frame loop ================= */
 let ET=0,lastTs=null;const HOOKS=new Set();
 function frame(ts){if(lastTs!==null)ET+=Math.min(.05,(ts-lastTs)/1000)*ESPEED;lastTs=ts;HOOKS.forEach(f=>f(ET));requestAnimationFrame(frame)}
@@ -665,11 +680,11 @@ function buildAR(){
   const mb=D('button',ar,'u mbtn',P?px(326,56):px(736,16),menuIco);mb.setAttribute('aria-label','Open menu');mb.addEventListener('click',openMenu);
   /* rotate (portrait only) */
   const rt=D('div',ar,'layer');scenes.rt=rt;
-  if(P){rt.icon=D('div',rt,'ab',px(115,342,160,160),'<img src="a/rotate_icon.svg" alt="Turn your phone sideways" class="rot" style="width:160px;height:160px;display:block">');
+  if(P){rt.icon=D('div',rt,'ab',px(115,342,160,160),ROTSVG);
     rt.toast=D('div',rt,'toast',px(16,718,358)+'padding:14px 20px 14px 16px;gap:12px;line-height:20px','<img src="a/hands_land.svg" alt="" style="width:64px;height:48px;flex:none"><span>Rotate your phone to landscape to start the experience</span>')}
   /* toast (landscape) */
   const ts=D('div',ar,'layer');scenes.ts=ts;
-  ts.hands=D('div',ts,'ab',px(358,141,128,96),'<img src="a/scan_hands.svg" alt="Hands holding a phone, scanning" class="sh" style="width:128px;height:96px;display:block">');
+  ts.hands=D('div',ts,'ab',px(358,160,128,59),'<img src="a/scan_hands.svg" alt="Hands holding a phone, scanning for a surface" class="sh" style="width:128px;height:59px;display:block">');
   ts.top=D('div',ts,'toast',px(271,16)+'padding:12px 20px 12px 16px;gap:8px','<img src="a/viewfinder.svg" alt="" width="24" height="24">Look out for the frame in view');
   ts.br=D('div',ts,'toast',px(60,306,724)+'border-radius:16px;padding:12px 12px 12px 20px;gap:12px;color:#0a1e3c;font-weight:600','<img src="a/sun_navy.svg" alt="" width="24" height="24"><span style="flex:1">If your screen is too dark, brighten your screen settings.</span>');
   ts.full=D('button',ts.br,'u cta','position:relative;height:44px;border-radius:22px;padding:0 20px;gap:8px','<img src="a/sun_white.svg" alt="" width="19.2" height="19.2">Full brightness');
