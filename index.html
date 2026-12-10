@@ -2,11 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <title>Kākahu-pekepeke full flow prototype</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script>window.KK_COVER=1</script>
 <meta name="apple-mobile-web-app-title" content="Kākahu-pekepeke">
 <meta name="theme-color" content="#0077cc">
 <link rel="manifest" href="manifest.webmanifest">
@@ -150,7 +151,7 @@ button.u:focus-visible{outline:3px solid #5ce8ff;outline-offset:2px}
   <label>Jump to <select id="jump" aria-label="Jump to screen"></select></label>
 </div>
 <button id="cbtn" aria-label="Prototype controls" aria-expanded="false">⋯</button>
-<div id="bk"></div><div class="stagewrap"><div class="phone" id="phone"><div class="screen" id="screen"><div id="scr"></div></div></div></div>
+<div id="bk"></div><div id="probe" aria-hidden="true" style="position:fixed;left:0;top:0;width:100vw;height:100lvh;visibility:hidden;pointer-events:none"></div><div class="stagewrap"><div class="phone" id="phone"><div class="screen" id="screen"><div id="scr"></div></div></div></div>
 <p class="status" id="status" aria-live="polite"></p>
 <div class="notes">
 <h2>How it runs</h2>
@@ -340,6 +341,11 @@ requestAnimationFrame(frame);
 /* ================= stage ================= */
 const scr=document.getElementById('scr'),screenEl=document.getElementById('screen'),phone=document.getElementById('phone');
 function fit(){const W=S.W,H=S.H;const mw=document.querySelector('main');const cs=getComputedStyle(mw);const aw=mw.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-20,ah=Math.max(360,innerHeight-190)-20;const PM=document.body.classList.contains('pm');const vv=window.visualViewport,vw=vv?vv.width:innerWidth,vh=vv?vv.height:innerHeight;const sc=PM?Math.min(vw/W,vh/H):document.body.classList.contains('bare')?1:Math.min(aw/W,ah/H,1.25);
+  if(PM&&window.KK_COVER){
+    /* full-bleed: the screen covers the whole phone display (behind the status bar and browser bars), like Figma Mirror */
+    const pr=document.getElementById('probe').getBoundingClientRect(),fw=pr.width,fh=pr.height,c=Math.max(fw/W,fh/H);
+    screenEl.style.width=fw+'px';screenEl.style.height=fh+'px';scr.style.width=W+'px';scr.style.height=H+'px';
+    scr.style.transform=`translate(${(fw-W*c)/2}px,${(fh-H*c)/2}px) scale(${c})`;screenEl.style.borderRadius='0';return}
   screenEl.style.width=W*sc+'px';screenEl.style.height=H*sc+'px';scr.style.width=W+'px';scr.style.height=H+'px';scr.style.transform=`scale(${sc})`;
   screenEl.style.borderRadius=PM?'0':24*sc/.9+'px'}
 addEventListener('resize',fit);window.visualViewport&&visualViewport.addEventListener('resize',fit);
